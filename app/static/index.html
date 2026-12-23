@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Library</h1>
+    <nav aria-label="Sections">
+      <button data-view="loans">Loans</button>
+      <button data-view="books">Books</button>
+      <button data-view="members">Members</button>
+    </nav>
+  </header>
+
+  <main>
+    <dl id="stats" aria-label="Summary"></dl>
+
+    <div class="toolbar">
+      <input id="search" type="search">
+      <select id="status" aria-label="Loan status">
+        <option value="active">On loan</option>
+        <option value="overdue">Overdue</option>
+        <option value="returned">Returned</option>
+        <option value="all">All loans</option>
+      </select>
+      <button id="add" class="primary"></button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="head"></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden></p>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form" novalidate>
+      <h2 id="dialog-title"></h2>
+      <div id="fields"></div>
+      <p id="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary" id="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
